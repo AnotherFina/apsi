@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<a href="/logout">Logout</a> |
+<a href="/add">+ Tambah Produk</a>
+
+<table>
+<tr>
+    <th>Produk</th>
+    <th>Stok</th>
+    <th>Expired</th>
+    <th>Status</th>
+    <th>WA</th>
+</tr>
+
+{% for p in products %}
+<tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.stock }}</td>
+    <td>{{ p.expired_date }}</td>
+    <td class="{% if p.status=='Aman' %}status-aman{% elif 'dan' in p.status %}status-danger{% else %}status-warning{% endif %}">
+        {{ p.status }}
+    </td>
+    <td>
+        {% if p.wa_link %}
+            <a class="wa" href="{{ p.wa_link }}" target="_blank">Kirim WA</a>
+        {% else %}-{% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

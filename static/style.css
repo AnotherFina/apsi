@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #343a40;
+    color: white;
+}
+
+.status-aman {
+    color: green;
+}
+
+.status-warning {
+    color: orange;
+    font-weight: bold;
+}
+
+.status-danger {
+    color: red;
+    font-weight: bold;
+}
+
+a.wa {
+    color: green;
+    font-weight: bold;
+}
+
+button {
+    padding: 5px 10px;
+}

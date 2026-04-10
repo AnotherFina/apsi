@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kasir</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Kasir Dashboard</h2>
+<a href="/logout">Logout</a>
+
+<table>
+<tr>
+    <th>Produk</th>
+    <th>Harga</th>
+    <th>Stok</th>
+    <th>Beli</th>
+</tr>
+
+{% for p in products %}
+<tr>
+    <td>{{ p.name }}</td>
+    <td>Rp {{ p.price }}</td>
+    <td>{{ p.stock }}</td>
+    <td>
+        {% if p.stock > 0 %}
+        <form action="/buy/{{ p.id }}" method="post">
+            <input type="number" name="qty" min="1" max="{{ p.stock }}" required>
+            <button>Beli</button>
+        </form>
+        {% else %}
+            Habis
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
